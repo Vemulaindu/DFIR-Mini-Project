@@ -1,0 +1,2 @@
+55c1ac857053fcb11e8bad980dbca10bbd1559547a42d9026db05cb94030d219  /home/indu/DFIR-Lab/case01/evidence-original/incident-note.txt
+55c1ac857053fcb11e8bad980dbca10bbd1559547a42d9026db05cb94030d219  /home/indu/DFIR-Lab/case01/evidence-working/incident-note.txt

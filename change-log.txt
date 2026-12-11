@@ -1,0 +1,36 @@
+DFIR LAB CHANGE LOG
+
+1. Protected the case workspace
+Change: Set case01 folder permissions to owner-only (rwx------).
+Reason: Keep case files private from other local accounts.
+Implementation: chmod u=rwx,go= /home/indu/DFIR-Lab/case01
+Verification: ls -ld showed drwx------ for case01.
+
+2. Installed and enabled the firewall
+Change: Installed UFW; set incoming traffic to deny and outgoing traffic to allow.
+Reason: Block unsolicited incoming connections while allowing Kali to initiate connections.
+Implementation: Installed ufw, set the default policies, and enabled the firewall.
+Verification: ufw status verbose showed Status: active and the expected default policies.
+
+3. Increased firewall logging
+Change: Set UFW logging to medium.
+Reason: Record more connection activity for review in the DFIR lab.
+Implementation: sudo ufw logging medium
+Verification: ufw status verbose showed Logging: on (medium). A benign DFIR-Lab test message appeared in the system journal.
+
+RECOVERY METHOD
+
+Created ufw-config-backup.tar.gz containing the /etc/ufw and /etc/default/ufw configuration files. Verified that the archive listed these files with tar -tzf. To restore the saved firewall settings, extract the archive into / and reload UFW. This backup restores firewall configuration, not the whole Kali virtual machine.
+
+PRACTICAL DFIR ACTIVITY
+
+Created a fictional incident-note.txt, copied it to the working folder, and compared the SHA-256 fingerprints. Both fingerprints matched. The sha256sum -c check returned OK for both files, confirming that the working copy matched the original at the time of verification.
+4. Changed the VM network from Bridged to NAT
+Change: Set VirtualBox Adapter 1 to NAT.
+Reason: Keep the lab VM less directly visible to devices on the local network while retaining internet access.
+Implementation: VirtualBox Manager > kaliindu > Settings > Network > Adapter 1 > Attached to: NAT.
+Verification: Kali received address 10.0.2.15 with gateway 10.0.2.2; ping to 1.1.1.1 received 3 replies with 0% packet loss.
+LAB SETUP
+Kali Linux 2026.2 running inside VirtualBox.
+Memory: 2 GB. Virtual disk: 25 GB.
+Network: NAT.
